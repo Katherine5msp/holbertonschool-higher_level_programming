@@ -15,7 +15,7 @@ if __name__ == "__main__":
         charset="utf8"
     )
     cur = db.cursor()
-    cur.execute("SELECT * FROM states WHERE name LIKE '{}' "
+    cur.execute("SELECT * FROM states WHERE name LIKE BINARY '{}' "
                 "ORDER BY id ASC".format(sys.argv[4]))
     rows = cur.fetchall()
     for row in rows:
