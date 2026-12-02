@@ -20,5 +20,5 @@ if __name__ == "__main__":
     for city in cities:
         state = session.query(State).filter(
             State.id == city.state_id).first()
-        print("{}: {} ({})".format(city.id, city.name, state.name))
+        print("{}: ({}) {}".format(state.name, city.id, city.name))
     session.close()
