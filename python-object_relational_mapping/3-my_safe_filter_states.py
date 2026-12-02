@@ -15,7 +15,8 @@ if __name__ == "__main__":
         charset="utf8"
     )
     cur = db.cursor()
-    cur.execute("SELECT * FROM states WHERE name LIKE %s ORDER BY id ASC", (sys.argv[4],))
+    cur.execute("SELECT * FROM states WHERE name LIKE %s "
+                "ORDER BY id ASC", (sys.argv[4],))
     rows = cur.fetchall()
     for row in rows:
         print(row)
